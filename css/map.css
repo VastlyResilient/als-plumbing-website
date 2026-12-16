@@ -1,0 +1,28 @@
+.amap{position:relative;width:100%;border-radius:40px;overflow:hidden;background:#0d0f12}
+.amap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.amap svg{position:absolute;inset:0;width:100%;height:100%}
+.am-line{fill:none;stroke:#fff;stroke-width:3.5;stroke-dasharray:12 8;stroke-linejoin:round}
+.am-trace{stroke-dasharray:1;stroke-dashoffset:0}
+.amap .pin .dot{fill:var(--red);stroke:#fff;stroke-width:2.5}.amap .pin .halo{fill:rgba(187,1,5,.3)}
+.amap text{font-family:"Archivo",Arial,sans-serif;fill:#fff;paint-order:stroke;stroke:rgba(10,10,10,.82);stroke-linejoin:round}
+.amap .pin text{font-size:40px;font-weight:600;stroke-width:6px;text-transform:uppercase;letter-spacing:.02em}
+.am-minor circle{fill:#fff}.am-minor text{display:none}
+.js .amap:not(.on) .am-lit,.js .amap:not(.on) .pin,.js .amap:not(.on) .am-minor{opacity:0}
+.js .amap:not(.on) .am-trace{stroke-dashoffset:1}
+/* home: the dark service-area section becomes words beside the map */
+.amap-sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:64px;align-items:center}
+.amap-sec .bd-in{display:contents}
+.amap-sec .bd-in>[data-rv]:first-child{grid-column:1;grid-row:1}
+.amap-sec .am-wrap{grid-column:2;grid-row:1}
+.amap-sec .towns{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(4,1fr);margin-top:56px}
+.amap-sec .bd-in>[data-rv]:not(:first-child),.amap-sec .bd-in>p{grid-column:1/-1}
+.amap .pin.nl text{display:none}
+@media (max-width:1199px) and (min-width:810px){.amap-sec{grid-template-columns:minmax(0,1fr)}.amap-sec .am-wrap{grid-column:1;grid-row:2;margin-top:40px}.amap-sec .towns{grid-row:3;grid-template-columns:repeat(3,1fr)}}
+@media (max-width:809px){
+  .amap{border-radius:24px}
+  .amap .pin text{font-size:52px;stroke-width:10px}.am-minor{display:none}.amap .pin .dot{r:13px}.amap .pin .halo{r:32px}.am-line{stroke-width:6}
+  .amap-sec{grid-template-columns:minmax(0,1fr)}
+  .amap-sec .am-wrap{grid-column:1;grid-row:2;margin-top:28px}
+  .amap-sec .towns{grid-row:3;grid-template-columns:repeat(2,1fr);margin-top:30px}
+  .amap .pin.nlm text{display:none}
+}

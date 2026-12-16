@@ -1,0 +1,49 @@
+/* "Ask Al's" chat, in the BrightEdge language: the dark rail's glass for the button, a 40px-radius light panel, red accents. */
+.assist-fab{position:fixed;right:24px;bottom:24px;z-index:40;display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 22px 0 18px;border-radius:50px;
+  background:rgba(20,20,20,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font:500 16px/1 "Archivo",Arial,sans-serif;border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 14px 30px -14px rgba(20,20,20,.55);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .35s ease,transform .5s var(--out),background .3s;cursor:pointer}
+.assist-fab:hover{background:#000}
+@media (min-width:810px){.assist-fab{width:56px;height:56px;padding:0;justify-content:center}.assist-fab span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.assist-fab svg{width:22px;height:22px}}
+.assist-fab.show{opacity:1;transform:none;pointer-events:auto}
+.assist-fab svg{width:19px;height:19px;color:#ff6b6e}
+.assist.open .assist-fab{opacity:0;pointer-events:none}
+.assist-panel{position:fixed;right:24px;bottom:24px;z-index:61;width:410px;height:min(640px,calc(100vh - 120px));display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:40px;overflow:hidden;box-shadow:0 30px 60px -24px rgba(20,20,20,.45)}
+.assist-panel[hidden]{display:none}
+.assist-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:26px 26px 18px;border-bottom:1px solid var(--line)}
+.assist-hd h2{margin:0;font:600 26px/1 "Archivo",Arial,sans-serif;text-transform:uppercase;color:var(--ink)}
+.assist-hd p{margin:8px 0 0;font-size:14px;line-height:20px;font-weight:300;color:var(--ink2)}
+.assist-x{all:unset;cursor:pointer;display:grid;place-items:center;width:40px;height:40px;border-radius:99px;border:1px solid var(--mute);flex:none;transition:background .3s,border-color .3s}
+.assist-x:hover{background:var(--red);border-color:var(--red);color:#fff}
+.assist-x svg{width:18px;height:18px}
+.assist-log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:10px;padding:20px 26px 8px}
+.assist-log .am{max-width:88%;padding:12px 16px;font-size:16px;line-height:23px;font-weight:300;overflow-wrap:anywhere;border-radius:20px}
+.assist-log .am p{margin:0}.assist-log .am p+p,.assist-log .am ul,.assist-log .am ol{margin-top:6px}.assist-log .am ul,.assist-log .am ol{margin-bottom:0;padding-left:18px}
+.assist-log .am.bot{align-self:flex-start;background:var(--soft);color:var(--ink);border-radius:4px 20px 20px 20px}
+.assist-log .am.user{align-self:flex-end;background:var(--dark);color:#fff;border-radius:20px 4px 20px 20px}
+.assist-log .am a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.assist-log .dots{display:inline-flex;gap:4px;padding:6px 0}
+.assist-log .dots i{width:6px;height:6px;border-radius:99px;background:var(--mute);animation:aDot 1s 12 ease-in-out}
+.assist-log .dots i:nth-child(2){animation-delay:.15s}.assist-log .dots i:nth-child(3){animation-delay:.3s}
+@keyframes aDot{0%,100%{opacity:.3}50%{opacity:1}}
+.assist-chips{display:flex;flex-wrap:wrap;gap:8px;padding:6px 26px 12px}
+.assist-chips[hidden]{display:none}
+.assist-chips button{all:unset;cursor:pointer;padding:9px 14px;border:1px solid var(--line);border-radius:14px;font-size:14px;line-height:18px;color:var(--ink);background:#fff;transition:border-color .3s,color .3s}
+.assist-chips button:hover{border-color:var(--red);color:var(--red)}
+.assist-form{display:flex;align-items:flex-end;gap:8px;margin:0 20px;padding:6px 6px 6px 16px;border:1px solid var(--ink);border-radius:24px;background:#fff}
+.assist-form textarea{flex:1;min-width:0;max-height:120px;padding:9px 0;border:0;outline:0;resize:none;background:none;font:400 16px/22px "Archivo",Arial,sans-serif;color:var(--ink)}
+.assist-form button{all:unset;cursor:pointer;display:grid;place-items:center;width:40px;height:40px;border-radius:99px;background:var(--red);color:#fff}
+.assist-form button svg{width:17px;height:17px}
+.assist-form.busy button{opacity:.35;pointer-events:none}
+.assist-acts{display:flex;gap:8px;margin-top:14px;padding:14px 20px 20px;border-top:1px solid var(--line)}
+.assist-acts a{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:44px;border-radius:50px;border:1px solid var(--ink);color:var(--ink);font-size:15px;font-weight:500}
+.assist-acts a:hover{background:var(--soft)}
+.assist-acts a.call{background:rgba(187,1,5,.88);border-color:transparent;color:#fff}
+.assist-acts svg{width:16px;height:16px}
+@media (max-width:809px){
+  .assist-fab{right:14px;bottom:14px;width:52px;height:52px;padding:0;justify-content:center}
+  .assist-fab span{display:none}
+  .assist-fab svg{width:22px;height:22px}
+  .assist-panel{inset:0;width:auto;height:auto;height:100dvh;border:0;border-radius:0}
+  body.assist-on{overflow:hidden}
+  .assist-acts{padding-bottom:max(20px,env(safe-area-inset-bottom))}
+}

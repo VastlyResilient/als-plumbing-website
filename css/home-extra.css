@@ -1,0 +1,8 @@
+/* full-site additions on the home page: links out of the service rows, and the satellite service-area map */
+.svc-go{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:16px;font-weight:500;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:2px;transition:color .3s,border-color .3s}
+.svc-go:hover{color:var(--red);border-color:var(--red)}
+.svc-all{display:flex;justify-content:flex-end;margin-top:26px}
+.svc-all a{display:inline-flex;align-items:center;gap:16px;font-size:18px;font-weight:500}
+.svc-all a .circ{margin-left:0;width:48px;height:48px}
+.towns a{border-bottom:1px solid transparent;transition:border-color .3s,color .3s}
+.towns a:hover{color:#fff;border-color:#ff6b6e}
